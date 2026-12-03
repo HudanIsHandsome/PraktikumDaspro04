@@ -10,12 +10,8 @@ import java.util.Scanner;
 public class ArrayBilanganParameter04 {
     public static void main(String[] args) {
         Scanner sc = new Scanner (System.in);
-        int[] bil = new int[4];
 
-        bil[0] = 4;
-        bil[1] = 12;
-        bil[2] = -5;
-        bil[3] = 24;
+        int[] bil = {4, 12, -5, 24};;
 
         for (int i = 0; i < bil.length; i++) {
             System.out.println("bil[" + i + "] = " + bil[i]);
