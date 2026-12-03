@@ -37,7 +37,7 @@ public class SearchNilaiParameter04 {
         }
 
         if (!ditemukan) {
-            System.out.println("Nilai yang dicari tidak ditemukan di dalam daftar nilai.");
+            System.out.println("Nilai yang dicari (" + key + ") tidak ditemukan di dalam daftar nilai mahasiswa.");
         }
     }
 }
