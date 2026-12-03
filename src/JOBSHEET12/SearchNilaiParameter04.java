@@ -15,19 +15,29 @@ public class SearchNilaiParameter04 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int[] nilai = {24, 39, 18, 54, 4, 29};
-        int key = 24;
-        boolean ditemukan = false;
+         System.out.print("Masukkan banyaknya nilai yang akan diinput: ");
+        int jumlah = sc.nextInt();
+        int[] nilai = new int[jumlah];
 
-        for (int i = 0; i < nilai.length - 1; i++) {
-           for (int j = 0; j < nilai.length - 1 - i; j++) {
-            if (nilai[j] > nilai[j + 1]) {
-                int temp = nilai[j];
-                nilai[j] = nilai[j + 1];
-                nilai[j + 1] = temp;
-            }
-          }
+        for (int i = 0; i < nilai.length; i++) {
+            System.out.print("Masukkan nilai mahasiswa ke-" + (i + 1) + ": ");
+            nilai[i] = sc.nextInt();
         }
-        System.out.println(Arrays.toString(nilai));
+
+        System.out.print("Masukkan nilai yang ingin dicari: ");
+        int key = sc.nextInt();
+
+        boolean ditemukan = false;
+        for (int i = 0; i < nilai.length; i++) {
+            if (nilai[i] == key) {
+                System.out.println("Nilai " + key + " ketemu, merupakan nilai mahasiswa ke-" + (i + 1) + " (indeks ke-" + i + ")");
+                ditemukan = true;
+                break;
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Nilai yang dicari tidak ditemukan di dalam daftar nilai.");
+        }
     }
 }
