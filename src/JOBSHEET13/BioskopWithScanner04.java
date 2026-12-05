@@ -30,11 +30,11 @@ public class BioskopWithScanner04 {
                         kolom = sc.nextInt();
                         sc.nextLine();
 
-                        // : Validasi nomor baris dan kolom tersedia
+                        // Validasi nomor baris dan kolom tersedia
                         if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
                             System.out.println("Peringatan: Nomor baris atau kolom tidak tersedia! Silakan ulangi lagi.");
                         } 
-                        //  Cek apakah kursi sudah terisi penonton lain
+                        // Cek apakah kursi sudah terisi penonton lain
                         else if (penonton[baris - 1][kolom - 1] != null) {
                             System.out.println("Peringatan: Kursi baris " + baris + " kolom " + kolom + " sudah terisi oleh " + penonton[baris - 1][kolom - 1] + "! Silakan pilih kursi lain.");
                         } else {
@@ -54,7 +54,17 @@ public class BioskopWithScanner04 {
                 for (int i = 0; i < penonton.length; i++) {
                     System.out.print("Baris ke-" + (i + 1) + ": ");
                     for (int j = 0; j < penonton[i].length; j++) {
-                        
+                        // Cek apakah elemen array masih kosong (null)
+                        if (penonton[i][j] == null) {
+                            System.out.print("***");
+                        } else {
+                            System.out.print(penonton[i][j]);
+                        }
+
+                        // Tambahkan pemisah koma jika bukan kolom terakhir
+                        if (j < penonton[i].length - 1) {
+                            System.out.print(", ");
+                        }
                     }
                     System.out.println();
                 }
