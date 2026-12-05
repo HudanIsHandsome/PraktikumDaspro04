@@ -32,7 +32,7 @@ public class BioskopWithScanner04 {
 
                         // : Validasi nomor baris dan kolom tersedia
                         if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
-                            System.out.println("Peringatan: Nomor baris atau kolom tidak tersedia! Silakan masukkan lagi.");
+                            System.out.println("Peringatan: Nomor baris atau kolom tidak tersedia! Silakan ulangi lagi.");
                         } 
                         //  Cek apakah kursi sudah terisi penonton lain
                         else if (penonton[baris - 1][kolom - 1] != null) {
