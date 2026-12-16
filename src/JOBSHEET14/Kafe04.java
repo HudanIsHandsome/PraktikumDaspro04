@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Kafe04 {
     
-    public static void Menu(String namaPelanggan, boolean isMember) {
+   public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
@@ -28,9 +28,30 @@ public class Kafe04 {
         return hargaTotal;
     }
 
+    // Fungsi baru hitungDiskon sesuai ketentuan Soal No. 4
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+        int diskonMember = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskonPromo = total * 50 / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskonPromo = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            diskonMember = total * 10 / 100;
+        }
+
+        return diskonPromo + diskonMember;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Menu("Andi", true);
+        boolean isMember = true;
+        Menu("Andi", isMember);
 
         int totalKeseluruhan = 0;
         String lanjut;
@@ -39,14 +60,11 @@ public class Kafe04 {
             System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
             int pilihanMenu = sc.nextInt();
 
-            // Validasi nomor menu (3b)
             if (pilihanMenu < 1 || pilihanMenu > 6) {
                 System.out.println("Menu tidak tersedia");
             } else {
                 System.out.print("Masukkan jumlah item yang ingin dipesan: ");
                 int banyakItem = sc.nextInt();
-
-                // Akumulasi total lebih dari satu jenis menu (3a)
                 totalKeseluruhan += hitungTotalHarga04(pilihanMenu, banyakItem);
             }
 
@@ -55,6 +73,15 @@ public class Kafe04 {
             lanjut = sc.nextLine();
         } while (lanjut.equalsIgnoreCase("y"));
 
-        System.out.println("\nTotal keseluruhan pesanan Anda: Rp" + totalKeseluruhan);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.nextLine();
+
+        int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+        int totalBayar = totalKeseluruhan - besarDiskon;
+
+        System.out.println("\n===== RINCIAN PEMBAYARAN =====");
+        System.out.println("Total harga         : Rp" + totalKeseluruhan);
+        System.out.println("Besar diskon        : Rp" + besarDiskon);
+        System.out.println("Total harus dibayar : Rp" + totalBayar);
     }
 }
