@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Kafe04 {
     
-      public static void Menu(String namaPelanggan, boolean isMember) {
+    public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
@@ -32,13 +32,29 @@ public class Kafe04 {
         Scanner sc = new Scanner(System.in);
         Menu("Andi", true);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        int totalKeseluruhan = 0;
+        String lanjut;
 
-        int totalBayar = hitungTotalHarga04(pilihanMenu, banyakItem);
+        do {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = sc.nextInt();
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+            // Validasi nomor menu (3b)
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = sc.nextInt();
+
+                // Akumulasi total lebih dari satu jenis menu (3a)
+                totalKeseluruhan += hitungTotalHarga04(pilihanMenu, banyakItem);
+            }
+
+            sc.nextLine(); // Membersihkan buffer newline
+            System.out.print("Apakah ingin memesan menu lain? (y/n): ");
+            lanjut = sc.nextLine();
+        } while (lanjut.equalsIgnoreCase("y"));
+
+        System.out.println("\nTotal keseluruhan pesanan Anda: Rp" + totalKeseluruhan);
     }
 }
