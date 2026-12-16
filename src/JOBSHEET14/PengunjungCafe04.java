@@ -1,18 +1,21 @@
 package JOBSHEET14;
 
 public class PengunjungCafe04 {
-  static void daftarPengunjung(int nomorMeja, String... namaPengunjung) {
-        System.out.println("Nomor Meja: " + nomorMeja);
-        System.out.println("Daftar Nama Pengunjung:");
-        for (String nama : namaPengunjung) {
-            System.out.println("- " + nama);
+   static int hitungTotalBelanja(int... harga) {
+        int total = 0;
+        for (int h : harga) {
+            total += h;
         }
-        System.out.println();
+        return total;
     }
 
     public static void main(String[] args) {
-        daftarPengunjung(1, "Ali", "Budi", "Citra");
-        daftarPengunjung(2, "Andi");
-        daftarPengunjung(3, "Doni", "Eti", "Fahmi", "Galih");
+        int total1 = hitungTotalBelanja(15000);
+        int total3 = hitungTotalBelanja(15000, 20000, 12000);
+        int total5 = hitungTotalBelanja(15000, 20000, 12000, 10000, 18000);
+
+        System.out.println("Total belanja (1 argumen) : Rp" + total1);
+        System.out.println("Total belanja (3 argumen) : Rp" + total3);
+        System.out.println("Total belanja (5 argumen) : Rp" + total5);
     }
 }
